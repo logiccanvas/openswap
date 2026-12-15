@@ -1,10 +1,4 @@
-import "../environment.js";
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  apiKey: process.env.AI_KEY,
-  baseURL: process.env.AI_URL,
-});
+import { model, client } from "./model.js";
 
 const userPrompt =
   "Give me a short explanation of why open-source tools matter.";
@@ -23,7 +17,7 @@ const userPrompt =
 */
 export async function runChatCompletionsDemo() {
   const response = await client.chat.completions.create({
-    model: process.env.AI_MODEL,
+    model,
     messages: [
       { role: "system", content: "You are a helpful assistant." },
       { role: "user", content: userPrompt },

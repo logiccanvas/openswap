@@ -1,10 +1,4 @@
-import "../environment.js";
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  apiKey: process.env.AI_KEY,
-  baseURL: process.env.AI_URL,
-});
+import { model, client } from "./model.js";
 
 /*
   Responses API
@@ -43,7 +37,7 @@ export async function runResponsesDemo() {
    * Check the hints folder for more guidance!
    */
   const response = await client.responses.create({
-    model: process.env.AI_MODEL,
+    model,
     instructions: "You are a helpful assistant.",
     input: "Give me a short explanation of why open-source tools matter.",
   });
